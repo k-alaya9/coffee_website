@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* =========================
+   ROOT VARIABLES (BRAND)
+   ========================= */
+:root {
+  --brand-gold: #c5a059;
+  --brand-dark: #0f0f0f;
+  --error-cyan: #00f3ff;
+  --error-magenta: #ff0055;
+}
+
+/* =========================
+   BASE STYLES
+   ========================= */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--brand-dark);
+    color: white;
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--brand-gold);
+    color: black;
+  }
+}
+
+/* =========================
+   COMPONENT EXTENSIONS
+   ========================= */
+@layer components {
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--brand-gold);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #e5c079;
+  }
+
+  /* Glitch Hover (used implicitly) */
+  .glitch-hover:hover {
+    text-shadow:
+      2px 0 var(--error-magenta),
+     -2px 0 var(--error-cyan);
+  }
+}
+
+/* =========================
+   UTILITIES
+   ========================= */
+@layer utilities {
+  /* Horizontal bounce arrow */
+  .animate-bounce-x {
+    animation: bounce-x 1.5s infinite;
+  }
+
+  /* Subtle glitch flicker */
+  .animate-glitch {
+    animation: glitch 2s infinite;
+  }
+}
+
+/* =========================
+   KEYFRAMES
+   ========================= */
+@keyframes bounce-x {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(10px);
+  }
+}
+
+@keyframes glitch {
+  0% {
+    text-shadow: none;
+  }
+  20% {
+    text-shadow: 2px 0 var(--error-magenta), -2px 0 var(--error-cyan);
+  }
+  40% {
+    text-shadow: -2px 0 var(--error-magenta), 2px 0 var(--error-cyan);
+  }
+  60% {
+    text-shadow: none;
+  }
+  100% {
+    text-shadow: none;
+  }
+}
+
+/* =========================
+   MOBILE & TOUCH FIXES
+   ========================= */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================
+   FONTS
+   ========================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap');

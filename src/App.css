@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+:root {
+--brand-gold: #c5a059;
+--brand-dark: #0f0f0f;
+}
+
+body {
+@apply bg-[#0f0f0f] text-white antialiased;
+margin: 0;
+font-family: 'Inter', system-ui, -apple-system, sans-serif;
+overflow-x: hidden;
+}
+}
+
+@layer components {
+/* تخصيص شريط التمرير (Scrollbar) ليناسب هوية المحل */
+::-webkit-scrollbar {
+width: 8px;
+}
+
+::-webkit-scrollbar-track {
+background: #0f0f0f;
+}
+
+::-webkit-scrollbar-thumb {
+background: #c5a059;
+border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+background: #e5c079;
+}
+
+/* تأثير النص المشوش (Glitch Effect) */
+.glitch-hover {
+transition: all 0.2s ease-in-out;
+}
+
+.glitch-hover:hover {
+text-shadow: 2px 0 #ff0055, -2px 0 #00f3ff;
+}
+}
+
+/* تحسينات لضمان سلاسة الحركة على الموبايل */
+
+{
+-webkit-tap-highlight-color: transparent;
+}
+
+/* إضافة خطوط جوجل بشكل مباشر إذا لم تكن موجودة */
+@import url('https://www.google.com/search?q=https://fonts.googleapis.com/css2%3Ffamily%3DInter:wght%40300%3B400%3B700%3B900%26family%3DJetBrains%2BMono:wght%40400%3B700%26display%3Dswap');
